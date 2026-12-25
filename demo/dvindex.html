@@ -56,7 +56,7 @@
 
   <div class="callout">
     <h2>Privacy Design</h2>
-    <p>The referral token contains <strong>zero client PII</strong>. Only operational data is stored: household size, population type, urgency, special needs, and the worker's callback number. The shelter address is shared <strong>verbally during a phone call</strong>, never through this system. All tokens are <strong>hard-deleted within 24 hours</strong>.</p>
+    <p>The referral token contains <strong>zero client PII</strong>. Only operational data is stored: household size, population type, urgency, special needs, and the worker's callback number. The shelter address is shared <strong>verbally during a phone call</strong>. All tokens are <strong>hard-deleted within 24 hours</strong>.</p>
   </div>
 
   <div class="section-divider">Outreach Worker: Request a Referral</div>
@@ -143,7 +143,7 @@
 
   <div class="callout">
     <h2>What Happens After</h2>
-    <p>All referral tokens — accepted, rejected, or expired — are <strong>hard-deleted within 24 hours</strong> by the purge service. No audit trail of individual referrals survives in the database. Only aggregate Micrometer counters (requested/accepted/rejected/expired) remain for HUD reporting, backed by Prometheus when the observability stack is active.</p>
+    <p>All referral tokens — accepted, rejected, or expired — are <strong>hard-deleted within 24 hours</strong> by the purge service.</p>
   </div>
 
 </div>
