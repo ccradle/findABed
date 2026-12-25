@@ -8,13 +8,13 @@
 
 Open-source emergency shelter bed availability platform — project documentation, specifications, and planning artifacts.
 
-**[View the Demo Walkthrough](https://ccradle.github.io/findABed/demo/index.html)** — 18 annotated screenshots covering login, bed search, reservations, coordinator dashboard, admin panel, observability, Grafana, and Jaeger. Also works offline: clone the repo and open `demo/index.html`. Regenerate with `./demo/capture.sh`.
+**[View the Demo Walkthrough](https://findabed.org/demo/index.html)** — 20 annotated screenshots covering login, bed search, reservations, coordinator dashboard, admin panel, observability, Grafana, and Jaeger.
 
-**[DV Opaque Referral Walkthrough](https://ccradle.github.io/findABed/demo/dvindex.html)** — 7 screenshots showing the privacy-preserving referral flow for domestic violence shelters (designed to support VAWA/FVPSA requirements).
+**[DV Opaque Referral Walkthrough](https://findabed.org/demo/dvindex.html)** — 7 screenshots showing the privacy-preserving referral flow for domestic violence shelters (designed to support VAWA/FVPSA requirements).
 
-**[HMIS Bridge Walkthrough](https://ccradle.github.io/findABed/demo/hmisindex.html)** — 4 screenshots showing how bed inventory is prepared and queued for HMIS vendors (not yet tested with a real vendor), with DV aggregation and Grafana monitoring.
+**[HMIS Bridge Walkthrough](https://findabed.org/demo/hmisindex.html)** — 4 screenshots showing how bed inventory is prepared and queued for HMIS vendors (not yet tested with a real vendor), with DV aggregation and Grafana monitoring.
 
-**[CoC Analytics Walkthrough](https://ccradle.github.io/findABed/demo/analyticsindex.html)** — 6 screenshots showing the analytics dashboard: executive summary, utilization trends, demand signals, batch job management, HIC/PIT export, Grafana CoC Analytics.
+**[CoC Analytics Walkthrough](https://findabed.org/demo/analyticsindex.html)** — 6 screenshots showing the analytics dashboard: executive summary, utilization trends, demand signals, batch job management, HIC/PIT export, Grafana CoC Analytics.
 
 ---
 
