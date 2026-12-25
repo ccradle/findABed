@@ -28,7 +28,7 @@ Commercial software does not serve this space because there is no profit motive.
 
 ### The Goal
 
-An open-source platform that matches individuals and families experiencing homelessness to available shelter beds in real time. Designed to reduce total crisis-to-placement time from an estimated 55–140 minutes (serial phone calls, stale spreadsheets) to 25–45 minutes by providing real-time bed availability with a 3-tap hold to secure the bed during transport. Three deployment tiers (Lite, Standard, Full) ensure any community — from a rural volunteer-run CoC to a metro area with 50 shelters — can adopt the platform at a cost they can sustain.
+An open-source platform that matches individuals and families experiencing homelessness to available shelter beds in real time. Designed to reduce total crisis-to-placement time from an estimated 55–140 minutes (serial phone calls, stale spreadsheets) to 25–45 minutes by providing real-time bed availability with a 3-tap hold to secure the bed during transport. It runs on one server with PostgreSQL. Setups for large metro areas are planned and not built yet.
 
 ### Business Value
 
@@ -63,7 +63,7 @@ An open-source platform that matches individuals and families experiencing homel
                              ▼
 ┌──────────────────────────────────────────────────────────────────┐
 │                    Deployed Platform                             │
-│  Lite (PostgreSQL only) · Standard (+Redis) · Full (+Kafka)      │
+│  One server: the application and PostgreSQL                      │
 └──────────────────────────────────────────────────────────────────┘
 ```
 

@@ -54,7 +54,7 @@
         "name": "What does it cost to deploy Finding A Bed Tonight?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The software is free (Apache 2.0). You pay only for the server. Lite tier (PostgreSQL only) costs $15-30/month for small CoCs. Standard tier (with Redis) costs $30-75/month. Full tier (with Kafka) costs $100+/month for metro areas. Most communities start with Lite."
+          "text": "The software is free (Apache 2.0). You pay only for the server. It runs on one server together with its database. We estimate $15-30 a month for a small server; your hosting provider sets the price. Setups that spread the work over several servers are planned and not built yet."
         }
       },
       {
@@ -394,7 +394,7 @@
     <h2>Pilot CoC Inquiries</h2>
     <p>
       Open to conversations with Continua of Care evaluating a pilot deployment. The
-      project team can walk through deployment-tier sizing (lite / standard / full),
+      project team can walk through server sizing,
       the operator runbook, and what an initial deployment-readiness conversation
       looks like for your CoC. There is no fixed pilot program -- each conversation
       starts from your CoC's specific operational context.
@@ -420,12 +420,10 @@
     <h2>Deployment Cost</h2>
     <table>
       <thead>
-        <tr><th>Tier</th><th>What You Get</th><th>Monthly Cost</th></tr>
+        <tr><th>Setup</th><th>What You Get</th><th>Monthly Cost</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Lite</strong></td><td>PostgreSQL only. Small CoCs, rural counties, volunteer-run networks.</td><td>$15-30</td></tr>
-        <tr><td><strong>Standard</strong></td><td>PostgreSQL + Redis caching. Mid-size CoCs with 10-30 shelters.</td><td>$30-75</td></tr>
-        <tr><td><strong>Full</strong></td><td>PostgreSQL + Redis + Kafka event streaming. Metro areas with 30+ shelters.</td><td>$100+</td></tr>
+        <tr><td><strong>One server</strong></td><td>The application and its database (PostgreSQL). Setups for large CoCs, spread over several servers, are planned and not built yet.</td><td>$15-30 (our estimate; your provider sets the price)</td></tr>
       </tbody>
     </table>
 
@@ -436,7 +434,7 @@
         <li>Walk a coordinator through the 3-tap bed update flow</li>
         <li>Review the DV protection summary so you can explain it to DV shelter directors</li>
         <li>Check the HIC/PIT export against your current reporting workflow</li>
-        <li>Understand the hosting cost for your tier</li>
+        <li>Understand the hosting cost</li>
         <li>Review the support model so you can answer "who do we call?"</li>
       </ul>
     </div>
