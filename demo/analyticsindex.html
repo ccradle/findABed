@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="fabt-reviewed" content="0.72.0 2026-12-25">
   <title>CoC Analytics — Dashboard Walkthrough</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <meta name="description" content="CoC Analytics dashboard walkthrough: utilization trends, demand signals, HIC/PIT export, and batch job management.">
+  <meta name="description" content="CoC Analytics dashboard walkthrough: utilization trends, demand signals, HIC/PIT export, and batch job status.">
   <meta property="og:title" content="CoC Analytics — Finding A Bed Tonight">
-  <meta property="og:description" content="Aggregate analytics for Continuums of Care: utilization trends, unmet demand tracking, HIC/PIT export, and Spring Batch job management.">
+  <meta property="og:description" content="Aggregate analytics for Continuums of Care: utilization trends, unmet demand tracking, HIC/PIT export, and batch job status.">
   <meta property="og:image" content="https://findabed.org/demo/screenshots/analytics-01-executive-summary.png">
   <meta property="og:url" content="https://findabed.org/demo/analyticsindex.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -44,14 +45,14 @@
 
 <header>
   <h1>CoC Analytics Dashboard</h1>
-  <p>Aggregate analytics, HUD reporting, unmet demand tracking, and Spring Batch job management &mdash; all from the Admin panel.</p>
+  <p>Aggregate analytics, HUD reporting, unmet demand tracking, and batch job status &mdash; all from the Admin panel.</p>
 </header>
 
 <div class="container">
 
   <div class="callout">
     <h2>What This Shows</h2>
-    <p>CoC administrators can analyze utilization trends, track unmet demand through zero-result bed searches, generate HIC/PIT exports for HUD, and manage Spring Batch jobs &mdash; all without client PII. DV shelter data is aggregated with small-cell suppression (minimum 3 shelters, 5 beds). Analytics queries run on a separate connection pool so OLTP bed search performance is never impacted.</p>
+    <p>CoC administrators can analyze utilization trends, track unmet demand through zero-result bed searches, generate HIC/PIT exports for HUD, and see how the nightly batch jobs ran &mdash; all without client PII. DV shelter data is aggregated with small-cell suppression (minimum 3 shelters, 5 beds). Analytics queries run on a separate connection pool so OLTP bed search performance is never impacted.</p>
   </div>
 
   <div class="card">
@@ -84,16 +85,16 @@
     <img loading="lazy" src="screenshots/analytics-03-demand-signals.png" alt="Demand signals metrics">
   </div>
 
-  <div class="section-divider">Spring Batch Job Management</div>
+  <div class="section-divider">Batch Jobs</div>
 
   <div class="card">
     <div class="card-header">
       <div class="card-number">4</div>
-      <div class="card-title">Batch Jobs Management</div>
-      <span class="card-role">Platform Operator</span>
+      <div class="card-title">Batch Jobs</div>
+      <span class="card-role">CoC Admin</span>
     </div>
-    <div class="card-caption">Behind the scenes, batch jobs aggregate the data every night — daily summaries, HMIS pushes, HIC/PIT exports. The administrator can see what ran, what failed, and restart anything that needs attention.</div>
-    <img loading="lazy" src="screenshots/analytics-04-batch-jobs.png" alt="Batch jobs management panel">
+    <div class="card-caption">Behind the scenes, batch jobs aggregate the data every night — daily summaries, HMIS pushes, HIC/PIT exports. The administrator can see what ran and what failed. Starting or restarting a job is left to the platform operator.</div>
+    <img loading="lazy" src="screenshots/analytics-04-batch-jobs.png" alt="Batch jobs panel">
   </div>
 
   <div class="section-divider">HUD Reporting</div>
