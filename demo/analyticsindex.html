@@ -2,150 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="fabt-reviewed" content="0.72.0 2026-12-25">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CoC Analytics — Dashboard Walkthrough</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <meta name="description" content="CoC Analytics dashboard walkthrough: utilization trends, demand signals, HIC/PIT export, and batch job status.">
-  <meta property="og:title" content="CoC Analytics — Finding A Bed Tonight">
-  <meta property="og:description" content="Aggregate analytics for Continuums of Care: utilization trends, unmet demand tracking, HIC/PIT export, and batch job status.">
-  <meta property="og:image" content="https://findabed.org/demo/screenshots/analytics-01-executive-summary.png">
-  <meta property="og:url" content="https://findabed.org/demo/analyticsindex.html">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://findabed.org/demo/analyticsindex.html">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
-    header { background: linear-gradient(135deg, #0c2d48 0%, #145374 50%, #1a6fa0 100%); padding: 48px 24px; text-align: center; border-bottom: 3px solid #2196f3; }
-    header h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
-    header p { font-size: 16px; color: #90caf9; max-width: 700px; margin: 0 auto; }
-    header .badge { display: inline-block; background: #2196f3; color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-top: 12px; }
-    .container { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
-    .card { background: #1e293b; border-radius: 12px; overflow: hidden; margin-bottom: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
-    .card-header { padding: 16px 20px; border-bottom: 1px solid #334155; display: flex; align-items: center; gap: 12px; }
-    .card-number { background: #2196f3; color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
-    .card-title { font-size: 18px; font-weight: 700; }
-    .card-role { font-size: 12px; color: #64748b; background: #0f172a; padding: 2px 8px; border-radius: 8px; margin-left: auto; }
-    .card-caption { padding: 12px 20px; font-size: 14px; color: #94a3b8; border-bottom: 1px solid #334155; }
-    .card img { width: 100%; display: block; }
-    .callout { background: #0d2137; border: 1px solid #1565c0; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
-    .callout h2 { color: #64b5f6; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
-    .callout p { color: #90caf9; font-size: 14px; }
-    footer { text-align: center; padding: 32px 24px; color: #475569; font-size: 13px; border-top: 1px solid #1e293b; }
-    footer a { color: #64b5f6; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    .section-divider { text-align: center; padding: 24px 0 8px; font-size: 13px; font-weight: 600; color: #2196f3; text-transform: uppercase; letter-spacing: 0.1em; }
-    @media (max-width: 640px) {
-      header h1 { font-size: 24px; }
-      .card-title { font-size: 16px; }
-    }
-  </style>
+  <script>location.replace("https://findabed.org/demo/analyticsindex.html" + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=https://findabed.org/demo/analyticsindex.html">
 </head>
 <body>
-
-<header>
-  <h1>CoC Analytics Dashboard</h1>
-  <p>Aggregate analytics, HUD reporting, unmet demand tracking, and batch job status &mdash; all from the Admin panel.</p>
-</header>
-
-<div class="container">
-
-  <div class="callout">
-    <h2>What This Shows</h2>
-    <p>CoC administrators can analyze utilization trends, track unmet demand through zero-result bed searches, generate HIC/PIT exports for HUD, and see how the nightly batch jobs ran &mdash; all without client PII. DV shelter data is aggregated with small-cell suppression (minimum 3 shelters, 5 beds). Analytics queries run on a separate connection pool so OLTP bed search performance is never impacted.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-header">
-      <div class="card-number">1</div>
-      <div class="card-title">Executive Summary</div>
-      <span class="card-role">CoC Admin</span>
-    </div>
-    <div class="card-caption">The CoC administrator opens the analytics dashboard Monday morning. One glance tells her: system utilization is climbing toward 80%, hundreds of bed searches returned zero results this month, and reservation conversion is trending upward. The numbers that used to take a week to compile are updated every night.</div>
-    <img loading="lazy" src="screenshots/analytics-01-executive-summary.png" alt="Analytics executive summary with utilization metrics">
-  </div>
-
-  <div class="card">
-    <div class="card-header">
-      <div class="card-number">2</div>
-      <div class="card-title">Utilization Trends</div>
-      <span class="card-role">CoC Admin</span>
-    </div>
-    <div class="card-caption">She drills into the trend line — utilization has been climbing steadily for two weeks. That's the data she needs for Thursday's board meeting to request additional capacity.</div>
-    <img loading="lazy" src="screenshots/analytics-02-utilization-trends.png" alt="Utilization trends line chart">
-  </div>
-
-  <div class="card">
-    <div class="card-header">
-      <div class="card-number">3</div>
-      <div class="card-title">Demand Signals</div>
-      <span class="card-role">CoC Admin</span>
-    </div>
-    <div class="card-caption">Zero-result searches tell the story the numbers can't. Every zero is a moment when an outreach worker searched for a bed and found nothing — someone the system couldn't help. That's the strongest signal for where to invest next.</div>
-    <img loading="lazy" src="screenshots/analytics-03-demand-signals.png" alt="Demand signals metrics">
-  </div>
-
-  <div class="section-divider">Batch Jobs</div>
-
-  <div class="card">
-    <div class="card-header">
-      <div class="card-number">4</div>
-      <div class="card-title">Batch Jobs</div>
-      <span class="card-role">CoC Admin</span>
-    </div>
-    <div class="card-caption">Behind the scenes, batch jobs aggregate the data every night — daily summaries, HMIS pushes, HIC/PIT exports. The administrator can see what ran and what failed. Starting or restarting a job is left to the platform operator.</div>
-    <img loading="lazy" src="screenshots/analytics-04-batch-jobs.png" alt="Batch jobs panel">
-  </div>
-
-  <div class="section-divider">HUD Reporting</div>
-
-  <div class="card">
-    <div class="card-header">
-      <div class="card-number">5</div>
-      <div class="card-title">HIC/PIT Export</div>
-      <span class="card-role">CoC Admin</span>
-    </div>
-    <div class="card-caption">HUD reporting season used to mean weeks of spreadsheet wrangling. Now the administrator clicks one button and downloads HIC/PIT data in HUD-compatible CSV — DV shelters automatically aggregated to protect individual shelter identity.</div>
-    <img loading="lazy" src="screenshots/analytics-05-hic-pit-export.png" alt="HIC/PIT export section with download buttons">
-  </div>
-
-  <div class="section-divider">Operational Monitoring</div>
-
-  <div class="card">
-    <div class="card-header">
-      <div class="card-number">6</div>
-      <div class="card-title">Grafana CoC Analytics Dashboard</div>
-      <span class="card-role">Operations</span>
-    </div>
-    <div class="card-caption">For operations teams — utilization gauges, zero-result search rate, batch job health, and demand-vs-capacity overlays. The dashboard that answers "is the system working?" at a glance.</div>
-    <img loading="lazy" src="screenshots/analytics-06-grafana-dashboard.png" alt="Grafana CoC Analytics dashboard with 8 panels">
-  </div>
-
-  <div class="callout">
-    <h2>Privacy &amp; Compliance</h2>
-    <p>All analytics are aggregate &mdash; no client PII. DV shelter data uses dual-threshold suppression: aggregate is only shown when 3+ distinct DV shelters AND 5+ beds exist, preventing re-identification of individual shelters. Geographic view excludes DV shelters entirely. Analytics queries run on a separate HikariCP connection pool (3 connections, read-only, 30s timeout) so they can never starve OLTP bed search queries.</p>
-  </div>
-
-</div>
-
-<footer>
-  <p>Finding A Bed Tonight &mdash; Open-Source Emergency Shelter Platform</p>
-  <p style="margin-top: 8px">
-    <a href="index.html">Main Walkthrough</a> &middot;
-    <a href="dvindex.html">DV Referral Walkthrough</a> &middot;
-    <a href="hmisindex.html">HMIS Bridge Walkthrough</a> &middot;
-    <a href="https://github.com/ccradle/findABed">GitHub</a>
-  </p>
-  <p style="margin-top: 16px; font-size: 11px; color: #334155;">This software is provided as-is under the Apache License 2.0. It is designed to support VAWA/FVPSA compliance requirements but does not constitute legal compliance certification. Availability data is supplied by shelter operators and may not reflect current conditions.</p>
-  <p class="footer-contact">
-    <span class="footer-contact-leadin">Contact the FABT project team:</span>
-    <a class="contact-email" href="#" hidden aria-live="polite">contact</a>
-    <noscript>
-      <a href="https://github.com/ccradle/finding-a-bed-tonight/issues">Contact via GitHub Issues</a>
-    </noscript>
-  </p>
-</footer>
-
-<script defer src="/contact.js"></script>
+  <main>
+    <h1>This page has moved</h1>
+    <p>It is now at <a href="https://findabed.org/demo/analyticsindex.html">https://findabed.org/demo/analyticsindex.html</a>.</p>
+  </main>
 </body>
 </html>
