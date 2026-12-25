@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HMIS Bridge — Export Walkthrough</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <meta name="description" content="HMIS Bridge walkthrough: automated bed inventory push to Clarity, WellSky, and ClientTrack. No client PII. DV shelters aggregated.">
+  <meta name="description" content="HMIS Bridge walkthrough: preview and queue of bed inventory for an HMIS vendor. No vendor connection has been tested yet. No client PII. DV shelters aggregated.">
   <meta property="og:title" content="HMIS Bridge — Finding A Bed Tonight">
-  <meta property="og:description" content="Automated bed inventory push to HMIS vendors. No client PII. DV shelter data aggregated. Outbox pattern with retry and dead letter handling.">
+  <meta property="og:description" content="Bed inventory prepared for HMIS vendors; not yet tested with a real one. No client PII. DV shelter data aggregated. Outbox pattern with retry and dead letter handling.">
   <meta property="og:image" content="https://findabed.org/demo/screenshots/hmis-01-export-tab.png">
   <meta property="og:url" content="https://findabed.org/demo/hmisindex.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -44,7 +44,7 @@
 
 <header>
   <h1>HMIS Bridge</h1>
-  <p>Async push of bed inventory data to HMIS vendors. No client PII. DV shelters aggregated. Outbox pattern with retry and dead letter handling.</p>
+  <p>Prepares bed inventory for HMIS vendors and queues it for sending. No vendor connection has been tested yet, and vendors are set up by an operator, not in the app. No client PII. DV shelters aggregated. Outbox pattern with retry and dead letter handling.</p>
   <span class="badge">Export Walkthrough &middot; 4 Screenshots</span>
 </header>
 
@@ -84,7 +84,7 @@
       <span class="card-title">Push Controls</span>
       <span class="card-role">CoC Admin</span>
     </div>
-    <div class="card-caption">One click pushes bed inventory to Clarity, WellSky, or ClientTrack — whichever HMIS vendor the CoC uses. Failed pushes retry automatically; anything that fails three times lands in a dead letter queue for manual review.</div>
+    <div class="card-caption">One click queues the bed inventory for the CoC's HMIS vendor. Failed pushes retry automatically; anything that fails three times lands in a dead letter queue for manual review.</div>
     <img loading="lazy" src="screenshots/hmis-03-push-controls.png" alt="Push controls and vendor status">
   </div>
 
@@ -102,7 +102,7 @@
 
   <div class="callout">
     <h2>Vendor Adapters</h2>
-    <p>FABT supports multiple HMIS vendors per tenant via a strategy pattern: <strong>Bitfocus Clarity</strong> (REST API), <strong>WellSky</strong> (HMIS CSV), and <strong>Eccovia ClientTrack</strong> (REST API). The outbox pattern is designed so that pushes survive application restarts. Failed pushes retry 3 times, then move to a dead letter queue for manual intervention.</p>
+    <p>Early adapters exist for <strong>Bitfocus Clarity</strong> and <strong>Eccovia ClientTrack</strong> (REST API). They have not been tested with the vendors. For <strong>WellSky</strong> (HMIS CSV) the file is built, but delivery is not. The outbox pattern is designed so that pushes survive application restarts. Failed pushes retry 3 times, then move to a dead letter queue for manual intervention.</p>
   </div>
 
 </div>

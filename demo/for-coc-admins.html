@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>For CoC Administrators — Finding A Bed Tonight</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <meta name="description" content="Finding A Bed Tonight for CoC administrators: shelter management, HUD reporting, DV protection, HMIS connectivity, surge events, and deployment tiers.">
+  <meta name="description" content="Finding A Bed Tonight for CoC administrators: shelter management, HUD reporting, DV protection, HMIS connectivity, surge events, and hosting cost.">
   <meta property="og:title" content="Finding A Bed Tonight — For CoC Administrators">
   <meta property="og:description" content="HUD reporting, shelter onboarding, DV protection, HMIS connectivity — all in one platform.">
   <meta property="og:image" content="https://findabed.org/demo/screenshots/09-admin-users.png">
@@ -62,7 +62,7 @@
         "name": "How does HMIS connectivity work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The HMIS bridge module pushes data asynchronously to your HMIS vendor (Clarity, WellSky, or ClientTrack). DV shelter data is aggregated before transmission. Uses an outbox pattern with retry on failure. Every push is logged. You control when data is pushed — manual trigger or scheduled."
+          "text": "The HMIS bridge prepares bed inventory for your HMIS vendor and queues it for sending. No vendor connection has been tested yet, and vendors are set up by an operator, not in the app. DV shelter data is aggregated before transmission. Uses an outbox pattern with retry on failure. Every push is logged. You control when data is pushed — manual trigger or scheduled."
         }
       }
     ]
@@ -208,8 +208,8 @@
         <li>Real-time bed availability -- coordinators update counts; workers search and filter by population type, constraints, and location</li>
         <li>Bed holds -- outreach workers hold a bed while transporting a client (default 90 minutes, configurable; hospital discharge planners can use 2-3 hour holds)</li>
         <li>Surge events -- activate White Flag or emergency overflow with one action</li>
-        <li>DV opaque referrals -- privacy-preserving referral flow for domestic violence shelters (zero client PII, address never stored)</li>
-        <li>HMIS bridge -- async data push to HMIS vendors (Clarity, WellSky, ClientTrack) with DV aggregation</li>
+        <li>DV opaque referrals -- privacy-preserving referral flow for domestic violence shelters (zero client PII, address hidden by role)</li>
+        <li>HMIS bridge -- prepares bed inventory for your HMIS vendor, with DV aggregation (not yet tested with a real vendor)</li>
         <li>CoC analytics -- utilization trends, demand signals, batch job management</li>
         <li>HIC/PIT export -- designed to align with HUD export format</li>
         <li>Multi-language -- English and Spanish interface</li>

@@ -12,7 +12,7 @@ Open-source emergency shelter bed availability platform — project documentatio
 
 **[DV Opaque Referral Walkthrough](https://ccradle.github.io/findABed/demo/dvindex.html)** — 7 screenshots showing the privacy-preserving referral flow for domestic violence shelters (designed to support VAWA/FVPSA requirements).
 
-**[HMIS Bridge Walkthrough](https://ccradle.github.io/findABed/demo/hmisindex.html)** — 4 screenshots showing async push of bed inventory to HMIS vendors with DV aggregation and Grafana monitoring.
+**[HMIS Bridge Walkthrough](https://ccradle.github.io/findABed/demo/hmisindex.html)** — 4 screenshots showing how bed inventory is prepared and queued for HMIS vendors (not yet tested with a real vendor), with DV aggregation and Grafana monitoring.
 
 **[CoC Analytics Walkthrough](https://ccradle.github.io/findABed/demo/analyticsindex.html)** — 6 screenshots showing the analytics dashboard: executive summary, utilization trends, demand signals, batch job management, HIC/PIT export, Grafana CoC Analytics.
 
@@ -330,7 +330,7 @@ Exit-1 is the regression case; exit-2 means the canonical list and the filesyste
 
 **Small-Cell Suppression** — Privacy technique for DV analytics: suppress aggregations with fewer than 3 distinct shelters or fewer than 5 beds to prevent identification of individual DV shelters.
 
-**HMIS (Homeless Management Information System)** — HUD-mandated database for tracking homeless services. FABT pushes bed inventory (Element 2.07) to HMIS vendors via the HMIS Bridge.
+**HMIS (Homeless Management Information System)** — HUD-mandated database for tracking homeless services. FABT's HMIS Bridge prepares bed inventory (Element 2.07) for HMIS vendors; no vendor connection has been tested yet.
 
 **HIC (Housing Inventory Count)** — Annual HUD report of all beds and units dedicated to homeless populations in a CoC. FABT generates HIC CSV exports from bed availability snapshots.
 
